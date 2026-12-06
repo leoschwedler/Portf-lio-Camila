@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { about, contents, pages, person, projects, type Img, type Page, type Project } from '../data/portfolio';
-import { Chat, Copy, Download, External, Mail } from './Icons';
 
 type Nav = { goTo: (spread: number) => void };
 
@@ -100,33 +99,6 @@ function ProjectText({ p }: { p: Project }) {
   );
 }
 
-function CopyEmail() {
-  const [state, setState] = useState<'' | 'ok' | 'err'>('');
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(person.email); setState('ok'); } catch { setState('err'); }
-    window.setTimeout(() => setState(''), 2400);
-  };
-  const label = state === 'ok' ? 'E-mail copiado' : state === 'err' ? 'Não foi possível copiar — selecione o endereço acima' : 'Copiar e-mail';
-  return (
-    <button onClick={copy} aria-live="polite" style={{ alignSelf: 'flex-start', marginTop: 8, height: 44, padding: 0, border: 0, background: 'transparent', color: 'var(--accent-text)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
-      <Copy /><span>{label}</span>
-    </button>
-  );
-}
-
-function Cta({ href, icon, label, value, external, download }: { href: string; icon: ReactNode; label: string; value: string; external?: boolean; download?: string }) {
-  return (
-    <a className="cta" href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})} {...(download ? { download } : {})}>
-      {icon}
-      <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <span className="cta-l ov gray" style={{ fontSize: 9.5 }}>{label}</span>
-        <span style={{ fontSize: 18 }}>{value}</span>
-      </span>
-      {download ? <Download /> : <External />}
-    </a>
-  );
-}
-
 /** Conteúdo de uma página (600 × 690). Usado no livro 3D e no leitor do celular. */
 export function PageContent({ index, nav }: { index: number; nav: Nav }) {
   const page: Page = pages[index];
@@ -136,7 +108,7 @@ export function PageContent({ index, nav }: { index: number; nav: Nav }) {
     case 'cover':
       return (
         <div style={{ position: 'absolute', inset: 0, display: 'flex' }}>
-          <img src="/img/padrao.jpg" alt="Padrão gráfico laranja" style={{ width: 120, height: 690, objectFit: 'cover' }} />
+          <img src="/img/padrao.svg" alt="Padrão gráfico laranja" style={{ width: 120, height: 690, objectFit: 'cover' }} />
           <div style={{ flex: 1, padding: '46px 44px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div className="ov" style={{ display: 'flex', justifyContent: 'space-between', color: '#555' }}><span>Portfólio</span><span>2026</span></div>
             <div>
@@ -281,26 +253,8 @@ export function PageContent({ index, nav }: { index: number; nav: Nav }) {
     case 'placeholder':
       return <>{head}<div className="body"><Placeholder label={page.label} hint={page.hint} height={560} /></div></>;
 
-    case 'contact':
-      return (
-        <>{head}
-          <div style={{ position: 'absolute', left: 48, right: 48, top: 62, display: 'flex', flexDirection: 'column' }}>
-            <span className="ov">Contato</span>
-            <h2 className="h-xl" style={{ marginTop: 10 }}>Entre em contato</h2>
-            <p className="p" style={{ marginTop: 14, fontSize: 14.5, lineHeight: 1.6 }}>Fale comigo pelo WhatsApp ou por e-mail, ou baixe o portfólio em PDF.</p>
-            <div style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <Cta href={person.whatsapp} icon={<Chat />} label="WhatsApp" value={person.phoneLabel} external />
-              <Cta href={person.mailto} icon={<Mail />} label="E-mail" value={person.email} />
-              <Cta href={person.pdf.href} icon={<Download size={22} />} label={`Portfólio em PDF · ${person.pdf.size}`} value="Baixar portfólio" download={person.pdf.file} />
-            </div>
-            <CopyEmail />
-          </div>
-          <img src="/img/padrao.jpg" alt="" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', height: 118, objectFit: 'cover' }} />
-        </>
-      );
-
     case 'endpaper':
-      return <img className="full" src="/img/padrao.jpg" alt="Padrão gráfico laranja" />;
+      return <img className="full" src="/img/padrao.svg" alt="Padrão gráfico laranja" />;
 
     case 'back':
       return (

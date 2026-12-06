@@ -12,6 +12,7 @@ export const person = {
   whatsapp: 'https://wa.me/5541991960901?text=' +
     encodeURIComponent('Olá, Camila! Vi seu portfólio de arquitetura e gostaria de conversar.'),
   mailto: 'mailto:camirucker@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio'),
+  gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=camirucker@gmail.com&su=' + encodeURIComponent('Contato pelo portfólio'),
   pdf: { href: '/Portfolio-Camila-Rucker.pdf', file: 'Portfolio-Camila-Rucker.pdf', size: '2,2 MB' },
 };
 
@@ -176,7 +177,6 @@ export type Page =
   | { kind: 'gallery'; head: string; title: string; thumbs: Img[]; wide: Img }
   | { kind: 'mosaic'; top: Img; rows: [Img, Img][] }
   | { kind: 'placeholder'; head: string; label: string; hint: string }
-  | { kind: 'contact'; head: string }
   | { kind: 'endpaper' }
   | { kind: 'back' };
 
@@ -233,7 +233,7 @@ export const pages: Page[] = [
   { kind: 'photo', image: { src: img('apto-moodboard.jpg'), alt: 'Moodboard com sofá azul, poltrona laranja e luminária' } },
   { kind: 'project', head: '07 · Apartamento humanizado', project: 'apartamento' },
   // Fim
-  { kind: 'contact', head: ME },
+  { kind: 'endpaper' },
   { kind: 'endpaper' },
   { kind: 'back' },
 ];
@@ -248,7 +248,7 @@ export const spreadOf = (i: number) => (i % 2 === 1 ? (i + 1) / 2 : i / 2);
 export const spreadLabels: string[] = [
   'Capa', 'Sobre mim', 'Softwares e sumário', '01 · Edifício Oásis', '01 · Edifício Oásis — desenhos',
   '02 · Restaurante Spaghetto', '03 · Loja efêmera Granado', '04 · Hotel', '05 · Loja Hidratei',
-  '06 · Base militar italiana', '07 · Apartamento humanizado', 'Contato', 'Contracapa',
+  '06 · Base militar italiana', '07 · Apartamento humanizado', 'Final', 'Contracapa',
 ];
 
 /** Sumário: primeira página de cada projeto. */
@@ -263,6 +263,6 @@ export const contents = (['oasis', 'spaghetto', 'granado', 'hotel', 'hidratei', 
 
 /** Âncoras da URL (#oasis, #contato…) → estado do livro. */
 export const anchors: Record<string, number> = {
-  capa: 0, sobre: 1, sumario: 2, contato: 11,
+  capa: 0, sobre: 1, sumario: 2, 
   ...Object.fromEntries(contents.map((c) => [c.id, c.spread])),
 };

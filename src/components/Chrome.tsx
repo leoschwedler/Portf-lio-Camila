@@ -1,10 +1,11 @@
 import { SPREADS, spreadLabels, person } from '../data/portfolio';
-import { ArrowLeft, ArrowRight, Download } from './Icons';
+import { ArrowLeft, ArrowRight, Download, Mail } from './Icons';
 
 export function DownloadButton({ compact = false }: { compact?: boolean }) {
   return (
-    <a className="pill pill-outline" href={person.pdf.href} download={person.pdf.file}>
-      <Download />Baixar portfólio{!compact && <span className="pill-sub">PDF · {person.pdf.size}</span>}
+    <a className={`dl${compact ? ' compact' : ''}`} href={person.pdf.href} download={person.pdf.file}>
+      <span className="dl-ic"><Download size={18} /></span>
+      <span className="dl-txt">Baixar portfólio{!compact && <small>PDF</small>}</span>
     </a>
   );
 }
@@ -14,9 +15,11 @@ export function TopBar({ onContact }: { onContact: () => void }) {
     <header className="topbar">
       <span className="brand">{person.short}<small>Portfólio de Arquitetura</small></span>
       <div className="topbar-actions">
-        <span className="hint">Passe o mouse para inclinar · setas do teclado para folhear</span>
         <DownloadButton />
-        <button className="pill pill-dark" onClick={onContact}>Entre em contato<ArrowRight /></button>
+        <button className="dl dl-dark" onClick={onContact}>
+          <span className="dl-ic"><Mail size={18} /></span>
+          <span className="dl-txt">Entre em contato<small>WhatsApp e e-mail</small></span>
+        </button>
       </div>
     </header>
   );

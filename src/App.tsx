@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Book } from './components/Book';
 import { NavBar, TopBar } from './components/Chrome';
+import { ContactScene } from './components/ContactScene';
 import { MobileReader } from './components/MobileReader';
 import { SHEETS, SPREADS, anchors } from './data/portfolio';
 import { useMediaQuery } from './hooks/useMedia';
@@ -15,6 +16,8 @@ export default function App() {
     const s = hashToSpread();
     return { spread: s, from: s, turning: false };
   });
+  const [contact, setContact] = useState(false);
+  const contactTimer = useRef<number | undefined>(undefined);
   const timer = useRef<number | undefined>(undefined);
   const current = useRef(state.spread);
   current.current = state.spread;
@@ -29,9 +32,18 @@ export default function App() {
     setState({ spread: to, from: prev, turning: true });
   }, []);
 
+  // "Entre em contato": o livro se fecha e a cena 3D de contatos entra.
+  const openContact = useCallback(() => {
+    if (contactTimer.current) return;
+    const wait = current.current === SHEETS ? 200 : 1000 + SHEETS * 90 + 450;
+    goTo(SHEETS); // folheia tudo até a contracapa…
+    contactTimer.current = window.setTimeout(() => { contactTimer.current = undefined; setContact(true); }, wait); // …e então abre os contatos
+  }, [goTo]);
+  const closeContact = useCallback(() => { setContact(false); goTo(0); }, [goTo]);
+
   // Teclado: ← → folheiam, Home/End vão à capa e à contracapa.
   useEffect(() => {
-    if (mobile) return;
+    if (mobile || contact) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -42,7 +54,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mobile, state.spread, goTo]);
+  }, [mobile, contact, state.spread, goTo]);
 
   // URL ↔ página: #oasis, #hotel, #contato… abrem direto no projeto.
   useEffect(() => {
@@ -56,15 +68,16 @@ export default function App() {
     window.history.replaceState(null, '', url);
   }, [state.spread]);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => { window.clearTimeout(timer.current); window.clearTimeout(contactTimer.current); }, []);
 
   if (mobile) return <MobileReader />;
 
   return (
-    <div className="app">
-      <TopBar onContact={() => goTo(anchors.contato)} />
+    <div className={`app${contact ? ' contact-open' : ''}`}>
+      <TopBar onContact={openContact} />
       <Book spread={state.spread} from={state.from} turning={state.turning} goTo={goTo} />
       <NavBar spread={state.spread} goTo={goTo} />
+      {contact && <ContactScene onClose={closeContact} />}
     </div>
   );
 }

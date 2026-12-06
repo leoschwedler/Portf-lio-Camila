@@ -57,16 +57,19 @@ export default function App() {
   }, [mobile, contact, state.spread, goTo]);
 
   // URL ↔ página: #oasis, #hotel, #contato… abrem direto no projeto.
+  // (no celular, o MobileReader cuida disso com as páginas avulsas)
   useEffect(() => {
+    if (mobile) return;
     const onHash = () => goTo(hashToSpread());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [goTo]);
+  }, [mobile, goTo]);
   useEffect(() => {
+    if (mobile) return;
     const h = spreadToHash(state.spread);
     const url = h && state.spread !== 0 ? `#${h}` : window.location.pathname;
     window.history.replaceState(null, '', url);
-  }, [state.spread]);
+  }, [mobile, state.spread]);
 
   useEffect(() => () => { window.clearTimeout(timer.current); window.clearTimeout(contactTimer.current); }, []);
 

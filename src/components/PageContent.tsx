@@ -80,6 +80,11 @@ function ProjectText({ p }: { p: Project }) {
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <span className="ov">{m.title}</span>
             <p className="p" style={{ marginTop: 6, fontSize: 13.5, lineHeight: 1.6 }}>{m.text}</p>
+            {m.palette && (
+              <div style={{ marginTop: 10, display: 'flex', gap: 8 }} aria-label="Paleta de cores">
+                {m.palette.map((c) => <span key={c} style={{ width: 20, height: 20, borderRadius: '50%', background: c }} />)}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -247,6 +252,14 @@ export function PageContent({ index, nav }: { index: number; nav: Nav }) {
               {row.map((im) => <img key={im.src} src={im.src} alt={im.alt} loading="lazy" style={{ flex: 1, minWidth: 0, height: '100%', objectFit: 'cover' }} />)}
             </div>
           ))}
+        </div>
+      );
+
+    case 'duo':
+      return (
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {page.items.map((im) => <img key={im.src} src={im.src} alt={im.alt} loading="lazy" style={{ flex: 1, minHeight: 0, width: '100%', objectFit: 'cover' }} />)}
+          {page.chip && <span className="chip">{page.chip}</span>}
         </div>
       );
 

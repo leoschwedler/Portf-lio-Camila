@@ -29,12 +29,11 @@ Para gerar a versão final do site: `npm run build` (o resultado fica em `dist/`
 ## Pendências
 
 - **Imagens em alta resolução:** as atuais foram recortadas de prints e ficam borradas. Página inteira: 1200 × 1380 px; imagens menores: o dobro do tamanho em que aparecem.
-- **Loja efêmera Granado (p. 12–13):** está com espaços reservados. Faltam render, planta e o texto do conceito.
 - **PDF:** o arquivo atual é provisório (as pranchas antigas). Troque pela exportação final.
 
 ## Como funciona
 
-- O livro tem 12 folhas (24 páginas). O estado `spread` vai de 0 (capa) a 12 (contracapa); a folha `i` está virada quando `i < spread`.
+- O livro tem 13 folhas (26 páginas), na mesma ordem do PDF. O estado `spread` vai de 0 (capa) a 13 (contracapa); a folha `i` está virada quando `i < spread`.
 - Cada folha usa `translateZ(z) rotateY(0 | -180deg)`, com `transform-style: preserve-3d` e `backface-visibility: hidden` nas faces.
 - Setas do teclado folheiam; Home/End vão à capa e à contracapa.
 - A URL acompanha a página: `#oasis`, `#spaghetto`, `#granado`, `#hotel`, `#hidratei`, `#base-militar`, `#apartamento`, `#sobre`, `#sumario`, `#contato`.

@@ -45,7 +45,7 @@ export type Img = { src: string; alt: string; caption?: string };
 export type Media =
   | { type: 'stack'; main: Img; pair: [Img, Img] }
   | { type: 'pair'; items: [Img, Img]; contain?: [boolean, boolean] }
-  | { type: 'plan'; plan: Img; title: string; text: string }
+  | { type: 'plan'; plan: Img; title: string; text: string; palette?: string[] }
   | { type: 'single'; image: Img }
   | { type: 'placeholders'; items: [string, string] };
 
@@ -93,12 +93,21 @@ export const projects: Record<string, Project> = {
   },
   granado: {
     id: 'granado', n: '03', title: 'Loja efêmera\nGranado', kind: 'Interiores · eletiva, 7º período',
-    meta: [['Tipo', 'Projeto de interiores'], ['Formato', 'Loja efêmera']],
-    placeholders: [
-      ['Conceito do projeto', '2 a 3 frases sobre a ideia central'],
-      ['Partido', 'palavras-chave, como no Edifício Oásis'],
-    ],
-    media: { type: 'placeholders', items: ['Render', 'Planta'] },
+    meta: [['Local', 'Orto Botanico di Brera, Milão'], ['Formato', 'Pop-up store']],
+    text:
+      'O desafio foi projetar uma pop-up store em Milão, a cidade global do design. A loja efêmera vende uma experiência ' +
+      'aos consumidores e fica aberta só por algumas semanas, para promover a marca. Foi pensada como um pequeno jardim ' +
+      'botânico, inspirada nas antigas estufas de vidro do século XIX, e implantada no Orto Botanico di Brera.',
+    media: {
+      type: 'plan',
+      plan: { src: img('granado-planta.jpg'), alt: 'Planta da pop-up store em forma de hexágono, com piso de hexágonos', caption: 'Planta de implantação' },
+      title: 'Conceito — Imersão sensorial',
+      text:
+        'Dentro da estufa, os aromas do Kit Granado Vintage — Coleção Perfumes Tropicais se misturam ao jardim, onde as ' +
+        'plantas remetem aos cítricos das fragrâncias. Cinco sabores exclusivos de sorvete, inspirados nas notas olfativas ' +
+        'dos perfumes, ligam fragrância e sabor.',
+      palette: ['#fb3336', '#e34a2f', '#9f3430', '#f79975', '#e56a57'],
+    },
   },
   hotel: {
     id: 'hotel', n: '04', title: 'Hotel', kind: 'Projeto arquitetônico · 7º período',
@@ -162,7 +171,7 @@ export const projects: Record<string, Project> = {
   },
 };
 
-// ---------- As 24 páginas, na ordem de leitura ----------
+// ---------- As 26 páginas, na mesma ordem do PDF ----------
 // Página par (índice ímpar) = verso de uma folha (lado esquerdo do livro aberto).
 // Página ímpar (índice par) = frente de uma folha (lado direito).
 
@@ -176,6 +185,7 @@ export type Page =
   | { kind: 'drawings'; head: string; title: string; items: (Img & { height: number })[] }
   | { kind: 'gallery'; head: string; title: string; thumbs: Img[]; wide: Img }
   | { kind: 'mosaic'; top: Img; rows: [Img, Img][] }
+  | { kind: 'duo'; items: [Img, Img]; chip?: string }
   | { kind: 'placeholder'; head: string; label: string; hint: string }
   | { kind: 'endpaper' }
   | { kind: 'back' };
@@ -218,11 +228,29 @@ export const pages: Page[] = [
   },
   { kind: 'project', head: '02 · Restaurante Spaghetto', project: 'spaghetto' },
   // 03 Granado
-  { kind: 'placeholder', head: ME, label: 'Render principal da loja', hint: 'Imagem vertical · recomendado 1200 × 1380 px' },
+  {
+    kind: 'duo', chip: 'Orto Botanico di Brera · Milão',
+    items: [
+      { src: img('granado-interior.jpg'), alt: 'Interior da estufa de vidro, com mesas, plantas e piso vermelho' },
+      { src: img('granado-exterior.jpg'), alt: 'Estufa da Granado no jardim, com carrinho de sorvete em primeiro plano' },
+    ],
+  },
   { kind: 'project', head: '03 · Loja efêmera Granado', project: 'granado' },
-  // 04 Hotel
+  // 04 Hotel (duas duplas, como as páginas 7 e 8 do PDF)
   { kind: 'drawings', head: ME, title: 'Implantação', items: [{ src: img('hotel-implantacao.jpg'), alt: 'Implantação do hotel no terreno junto à represa', caption: 'Implantação junto à represa', height: 512 }] },
   { kind: 'project', head: '04 · Hotel', project: 'hotel' },
+  {
+    kind: 'drawings', head: ME, title: 'Plantas e cortes', items: [
+      { src: img('hotel-plantas.jpg'), alt: 'Planta do térreo e planta do pavimento tipo do hotel', caption: 'Planta do térreo · planta do pavimento tipo', height: 328 },
+      { src: img('hotel-cortes.jpg'), alt: 'Cortes longitudinal e transversal do hotel', caption: 'Cortes longitudinal e transversal', height: 147 },
+    ],
+  },
+  {
+    kind: 'drawings', head: '04 · Hotel', title: 'Quarto e detalhamento', items: [
+      { src: img('hotel-quarto.jpg'), alt: 'Quarto do hotel com bancada em madeira e duas camas', caption: 'Quarto', height: 248 },
+      { src: img('hotel-detalhamento.jpg'), alt: 'Corte de detalhamento com laje em madeira engenheirada CLT e escada', caption: 'Corte de detalhamento · laje em madeira engenheirada (CLT)', height: 262 },
+    ],
+  },
   // 05 Hidratei
   { kind: 'drawings', head: ME, title: 'Planta de layout', items: [{ src: img('hidratei-planta.jpg'), alt: 'Planta de layout da loja Hidratei', caption: 'Planta de layout · escala 1:50', height: 512 }] },
   { kind: 'project', head: '05 · Loja Hidratei', project: 'hidratei' },
@@ -238,8 +266,8 @@ export const pages: Page[] = [
   { kind: 'back' },
 ];
 
-export const SHEETS = pages.length / 2; // 12 folhas
-export const SPREADS = SHEETS + 1; // estados: 0 = capa … 12 = contracapa
+export const SHEETS = pages.length / 2; // 13 folhas
+export const SPREADS = SHEETS + 1; // estados: 0 = capa … 13 = contracapa
 
 /** Estado do livro (dupla aberta) em que a página de índice `i` aparece. */
 export const spreadOf = (i: number) => (i % 2 === 1 ? (i + 1) / 2 : i / 2);
@@ -247,7 +275,7 @@ export const spreadOf = (i: number) => (i % 2 === 1 ? (i + 1) / 2 : i / 2);
 /** Rótulo de cada estado do livro, para a barra de navegação. */
 export const spreadLabels: string[] = [
   'Capa', 'Sobre mim', 'Softwares e sumário', '01 · Edifício Oásis', '01 · Edifício Oásis — desenhos',
-  '02 · Restaurante Spaghetto', '03 · Loja efêmera Granado', '04 · Hotel', '05 · Loja Hidratei',
+  '02 · Restaurante Spaghetto', '03 · Loja efêmera Granado', '04 · Hotel', '04 · Hotel — desenhos', '05 · Loja Hidratei',
   '06 · Base militar italiana', '07 · Apartamento humanizado', 'Final', 'Contracapa',
 ];
 

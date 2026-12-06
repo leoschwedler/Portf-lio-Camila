@@ -128,18 +128,37 @@ img { display: block; }
 .lnk { color: #555; text-decoration: none; }
 .lnk:hover { color: var(--accent-text); text-decoration: underline; }
 
-/* ---------- leitura no celular: uma página por vez, em rolagem ---------- */
-.mobile { height: 100%; overflow-y: auto; scroll-snap-type: y proximity; }
-.mobile-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; background: rgba(233, 230, 225, 0.95); backdrop-filter: blur(6px); }
-.mobile-bar .brand { font-size: 20px; white-space: nowrap; }
-.mobile-bar .pill { white-space: nowrap; }
-.mobile-bar .pill { height: 40px; padding: 0 14px; font-size: 13px; }
-.mobile-pages { display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 40px; }
-.mobile-page { position: relative; width: 100%; aspect-ratio: 600 / 690; overflow: hidden; scroll-snap-align: start; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1); background: #fff; }
-.mobile-page > .face-inner { position: absolute; left: 0; top: 0; width: 600px; height: 690px; transform-origin: 0 0; }
+/* ---------- celular: o mesmo livro, uma página por vez ---------- */
+.m-app { position: relative; height: 100%; height: 100dvh; }
+.m-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px 0; }
+.m-top .brand { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.m-actions { display: flex; gap: 8px; flex: none; }
+.m-actions .dl { white-space: nowrap; }
+.m-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity .4s, transform .4s; }
+.m-stage img { -webkit-user-drag: none; }
+.m-book { position: relative; flex: none; }
+.m-shadow { position: absolute; left: 4%; right: 4%; top: 6%; bottom: -2%; background: rgba(0, 0, 0, 0.28); filter: blur(22px); }
+.m-stack { position: absolute; inset: 0; background: #f4f1ec; }
+.m-pages { position: absolute; left: 0; top: 0; width: 600px; height: 690px; perspective: 2200px; }
+.m-leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
+.m-back { background: linear-gradient(90deg, #efebe4, #f8f6f1 30%, #f8f6f1); }
+.m-book .curl { width: 30px; height: 30px; transform: none; z-index: 100; }
+.m-nav { display: flex; align-items: center; gap: 8px; padding: 6px 14px calc(14px + env(safe-area-inset-bottom)); }
+.m-arrow { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #b9b2a8; background: var(--paper); color: #1a1a1a; display: flex; align-items: center; justify-content: center; padding: 0; }
+.m-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.m-label { max-width: 100%; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-count { font-size: 11px; color: #666; }
+.m-sum { flex: none; height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #b9b2a8; background: var(--paper); color: #1a1a1a; font-size: 13px; }
+.m-app.contact-open .m-stage { opacity: 0; transform: scale(.94); pointer-events: none; transition: opacity .6s, transform .6s; }
+@media (max-width: 899px) { body { overscroll-behavior: none; } }
+@media (max-width: 360px) {
+  .m-top .brand { font-size: 18px; }
+  .m-sum { padding: 0 10px; }
+  .m-arrow { width: 42px; height: 42px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .book, .sheet, .shade, .book-shadow, .page-stack, .dot span { transition: none !important; }
+  .book, .sheet, .shade, .book-shadow, .page-stack, .dot span, .m-leaf { transition: none !important; }
 }
 
 /* ---------- cena 3D de contato ---------- */
@@ -167,3 +186,32 @@ img { display: block; }
 .c-v { margin-top: 6px; font-size: 15px; opacity: .9; overflow-wrap: anywhere; }
 @media (max-width: 1100px) { .scene-rig { gap: 16px; } .c-card { width: 220px; height: 300px; } }
 @media (prefers-reduced-motion: reduce) { .c-card { animation: none; } .app.contact-open .stage, .scene { transition: none; animation: none; opacity: 1; } }
+
+/* cena de contato no celular: os mesmos três cartões, empilhados.
+   Sem 3D, sem desfoque de fundo e sem animação "presa" no fim: assim o navegador
+   desenha ícones e textos na resolução real da tela (com 3D eles ficavam borrados). */
+@media (max-width: 899px) {
+  .scene { overflow-y: auto; justify-content: flex-start; opacity: 1; animation: fade-in .45s .15s backwards; }
+  .scene-back { top: 12px; left: 14px; height: 40px; padding: 0 14px; font-size: 13px; }
+  .scene-head { margin-top: 78px; padding: 0 20px; }
+  .scene-head h2 { font-size: 46px; }
+  .scene-head p { font-size: 14px; }
+  .scene-stage { flex: none; width: 100%; padding: 26px 18px calc(28px + env(safe-area-inset-bottom)); perspective: none; }
+  .scene-rig { flex-direction: column; gap: 14px; width: 100%; max-width: 420px; transform: none !important; transform-style: flat; }
+  .c-card {
+    width: 100%; height: auto; min-height: 104px; padding: 18px 18px; border-radius: 24px;
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 16px; align-content: center;
+    transform: none; translate: none; transition: box-shadow .25s;
+    animation: card-in .5s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+  .c-card:nth-child(2) { animation-delay: .07s; }
+  .c-card:nth-child(3) { animation-delay: .14s; }
+  .c-card:hover { transform: none; }
+  .c-ic { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; border-radius: 18px; margin: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .c-ic svg { width: 38px; height: 38px; }
+  .c-t { grid-column: 2; grid-row: 1; align-self: end; font-size: 28px; }
+  .c-v { grid-column: 2; grid-row: 2; align-self: start; margin-top: 2px; font-size: 14px; }
+  .c-go { grid-column: 3; grid-row: 1 / span 2; position: static; align-self: center; width: 36px; height: 36px; }
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(20px); } }
+@keyframes fade-in { from { opacity: 0; } }

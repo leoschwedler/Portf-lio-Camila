@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="t" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="#fcd9c6"/>
+      <g fill="#fdeadf" stroke="#f26a30" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- célula A (0,0) -->
+        <path d="M0 0H100V100H0Z" fill="none"/>
+        <path d="M0 0Q50 0 50 50T100 100Q50 100 50 50T0 0Z"/>
+        <path d="M100 0Q50 0 50 50T0 100Q50 100 50 50T100 0Z" fill="#fcd9c6"/>
+        <!-- célula B (100,0) -->
+        <g transform="translate(100 0)">
+          <path d="M0 0H100V100H0Z" fill="none"/>
+          <path d="M100 0Q100 50 50 50T0 100Q0 50 50 50T100 0Z"/>
+          <path d="M0 0Q0 50 50 50T100 100Q100 50 50 50T0 0Z" fill="#fcd9c6"/>
+        </g>
+        <!-- célula C (0,100) -->
+        <g transform="translate(0 100)">
+          <path d="M0 0H100V100H0Z" fill="none"/>
+          <path d="M100 0Q100 50 50 50T0 100Q0 50 50 50T100 0Z"/>
+          <path d="M0 0Q0 50 50 50T100 100Q100 50 50 50T0 0Z" fill="#fcd9c6"/>
+        </g>
+        <!-- célula D (100,100) -->
+        <g transform="translate(100 100)">
+          <path d="M0 0H100V100H0Z" fill="none"/>
+          <path d="M0 0Q50 0 50 50T100 100Q50 100 50 50T0 0Z"/>
+          <path d="M100 0Q50 0 50 50T0 100Q50 100 50 50T100 0Z" fill="#fcd9c6"/>
+        </g>
+        <circle cx="100" cy="100" r="8" fill="none"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="600" height="690" fill="url(#t)"/>
+</svg>
